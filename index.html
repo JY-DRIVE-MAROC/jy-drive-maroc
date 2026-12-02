@@ -78,15 +78,15 @@ body{background:#F2F2F2}
 <body>
 <div id="p-home" class="page active">
 <div class="sheet" style="padding-top:10px">
-<div class="logo-wrap"><div class="logo-text">JY DRIVE</div><div class="logo-sub">MAROC</div></div>
+<div class="logo-wrap" id="kingLogo" style="cursor:pointer"><div class="logo-text">JY DRIVE</div><div class="logo-sub">MAROC</div></div>
 <div class="card" onclick="showPage('p-client')"><div class="icon">👨‍🦱</div></div>
 <div class="card green" onclick="showPage('p-driver-login','السيارة')"><div class="icon">🚗</div></div>
 <div class="card yellow" onclick="showPage('p-driver-login','دراجة نارية')"><div class="icon">🏍️</div></div>
 <div class="card orange" onclick="showPage('p-driver-login','دراجة ثلاث عجلات')"><div class="icon">🛺</div></div>
 <div class="card red" onclick="showPage('p-complaint')" style="flex-direction:column;padding:14px">
 <div class="icon" style="font-size:58px">📩</div>
-<button class="admin-btn" onclick="event.stopPropagation();openAdminComplaints()">🔐 شوف الشكايات اللي جاوك / Voir les réclamations <span id="compCountHome" class="badge" style="display:none">0</span></button>
-<p style="text-align:center;font-size:12px;color:#999;white-space:normal;line-height:1.6;margin-top:6px">غير انت مول التطبيق اللي كتشوف هاد البوطون / Seulement pour le propriétaire</p>
+<p style="text-align:center;font-size:16px;font-weight:900;line-height:1.6">صيفط شكاية 📩 / Envoyer une réclamation</p>
+<p style="text-align:center;font-size:12px;color:#999;line-height:1.6">كتب الشكاية ديالك - مول التطبيق غادي يشوفها</p>
 </div>
 <p style="font-size:11px;color:#999;text-align:center;line-height:1.6;margin-top:2px">هاذا التطبيق JY DRIVE MAROC منصة لتواصل / Cette application JY DRIVE MAROC est une plateforme de mise en relation<br>إنا التطبيق لا يتحمل المسؤولية / L'application n'assume aucune responsabilité<br>🔒 حماية التطبيق - Protection de l'application</p>
 <button class="btn btn-dark" onclick="showPage('p-terms')">📄 شروط الاستعمال / Conditions d'utilisation</button>
@@ -346,6 +346,30 @@ function startDriverPolling(){ setInterval(()=>{ let myId=localStorage.getItem('
 function driverAcceptReal(reqId){ let reqs=getRequests(); let r=reqs.find(x=>x.id==reqId); if(r){ r.status='accepted'; setRequests(reqs); } alert('✅ قبلتي الطلب الحقيقي! / Vous avez accepté !'); }
 function driverSendCounter(){ let v=document.getElementById('driverCounterPrice').value; if(!v) return alert('كتب الثمن / Écrivez le prix'); let myId=localStorage.getItem('jydrive_my_driver_id'); let negos=getNegos(); let idx=negos.map(n=>n.driverId).lastIndexOf(myId); if(idx>=0){ negos[idx].driverPrice=v; negos[idx].status='driver_proposed'; setNegos(negos); alert('✅ صيفطنا '+v+' درهم للكليان / Envoyé '+v+' DH'); } }
 function driverAcceptNego(){ let myId=localStorage.getItem('jydrive_my_driver_id'); let negos=getNegos(); let idx=negos.map(n=>n.driverId).lastIndexOf(myId); if(idx>=0){ let n=negos[idx]; let final=n.driverPrice||n.clientPrice; negos[idx].status='accepted'; negos[idx].finalPrice=final; setNegos(negos); alert('✅ تافقتو على '+final+' درهم! يلاه سير عند الكليان / Accord sur '+final+' DH !'); showPage('p-map'); document.getElementById('finalPriceShow').textContent=final; document.getElementById('payAmount').textContent=final; } }
+// --- الملك فقط - 1205 - مخبي ---
+let kingClicks = 0;
+let kingTimer = null;
+function setupKing(){
+  let logo = document.getElementById('kingLogo');
+  if(!logo) return;
+  logo.addEventListener('click', function(){
+    kingClicks++;
+    if(kingTimer) clearTimeout(kingTimer);
+    kingTimer = setTimeout(()=>{ kingClicks = 0; }, 3000);
+    if(kingClicks >= 5){
+      kingClicks = 0;
+      let code = prompt('دخل الكود السري ديال الملك :');
+      if(code === '1205'){
+        alert('مرحبا بيك أ الملك 👑');
+        renderComplaints();
+        showPage('p-admin');
+      } else {
+        alert('الكود غالط');
+      }
+    }
+  });
+}
+setupKing();
 updateDriverForm(); showPage('p-home'); updateCompBadge();
 </script>
 </body>
