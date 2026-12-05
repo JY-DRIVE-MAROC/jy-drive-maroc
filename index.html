@@ -55,7 +55,6 @@ body{background:#000}
 .disclaimer{font-size:11px;color:#999;text-align:center;line-height:1.5}
 .admin-btn{background:#fff;border:2px solid #00E676;color:#333;padding:10px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:900;width:100%;text-align:center}
 .complaint-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:14px;line-height:1.7}
-.badge{background:#FF3B30;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
 .logo-wrap{position:relative;width:fit-content;margin:14px auto 18px;display:block;text-align:center;direction:ltr}
 .logo-text{font-size:42px;font-weight:900;letter-spacing:1px;line-height:1;color:#00C853;direction:ltr}
 .logo-sub{position:absolute;right:0;bottom:-11px;font-size:7px;color:#000;font-weight:900;letter-spacing:1px;direction:ltr}
@@ -80,7 +79,6 @@ body{background:#000}
 </style>
 </head>
 <body>
-<!-- HOME -->
 <div id="p-home" class="page active">
 <div class="sheet" style="padding-top:10px">
 <div class="logo-wrap"><div class="logo-text">J<span class="logo-m" onclick="adminClick()">M</span>DRIVE</div><div class="logo-sub">MAROC</div></div>
@@ -90,14 +88,13 @@ body{background:#000}
 <div class="card orange" onclick="showPage('p-driver-login','دراجة ثلاث عجلات')"><div class="icon">🛺</div></div>
 <div class="card red" onclick="showPage('p-complaint')" style="flex-direction:column;padding:14px">
 <div class="icon" style="font-size:58px">📩</div>
-<button class="admin-btn" onclick="event.stopPropagation();showPage('p-my-complaints');renderMyComplaints()">📩 شكاياتي - غير انا كنشوفهم 🔒 / Mes réclamations - Privé</button>
+<button class="admin-btn" onclick="event.stopPropagation();showPage('p-my-complaints')">📩 شكاياتي - غير انا كنشوفهم 🔒</button>
 <p style="font-size:12px;color:#666;text-align:center;margin-top:6px">كل واحد كيشوف غير شكاياتو و الرد ديالو<br>تا واحد ما كيشوف شكاية ديال الآخر</p>
 </div>
-<p style="font-size:11px;color:#999;text-align:center;line-height:1.6">هاذا التطبيق JMDRIVE MAROC منصة لتواصل / Cette application JMDRIVE MAROC est une plateforme de mise en relation<br>إنا التطبيق لا يتحمل المسؤولية / L'application n'assume aucune responsabilité<br>🔒 حماية التطبيق - Protection de l'application</p>
-<button class="btn btn-dark" onclick="showPage('p-terms')">📄 شروط الاستعمال / Conditions d'utilisation</button>
+<p style="font-size:11px;color:#999;text-align:center;line-height:1.6">هاذا التطبيق JMDRIVE MAROC منصة لتواصل<br>إنا التطبيق لا يتحمل المسؤولية<br>🔒 حماية التطبيق</p>
+<button class="btn btn-dark" onclick="showPage('p-terms')">📄 شروط الاستعمال</button>
 </div>
 </div>
-<!-- SECRET CODE -->
 <div id="p-secret-code" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>🔐 بلاصة سرية</b></div></div>
 <div class="sheet" style="justify-content:center">
@@ -105,7 +102,6 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- ADMIN ALL - ONLY YOU -->
 <div id="p-admin-all" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>🔐 البلاصة ديالك بوحدك 👑</b></div></div>
 <div class="sheet">
@@ -117,17 +113,17 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- MY COMPLAINTS PRIVATE -->
 <div id="p-my-complaints" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>📩 شكاياتي - بريفي 🔒</b></div></div>
 <div class="sheet">
 <div class="box-yellow"><b>🔒 هادو غير شكاياتك انت بوحدك</b><p style="font-size:13px;margin-top:6px">تا واحد ما كيشوفهم من غيرك و من غير مول التطبيق<br>ملي يجاوبك مول التطبيق - غادي يبان ليك الرد هنا - بريفي</p></div>
+<button class="btn btn-yellow" onclick="refreshMyComplaints()">🔄 جيب الرد الجديد - برك هنا باش يبان ليك الرد</button>
+<p id="myCompMsg" style="font-size:13px;color:#00C853;text-align:center;min-height:18px"></p>
 <div id="myComplaintsList" style="display:flex;flex-direction:column;gap:12px"></div>
 <button class="btn" onclick="showPage('p-complaint')">📩 صيفط شكاية جديدة</button>
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- TERMS -->
 <div id="p-terms" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>شروط الاستعمال 📄</b></div></div>
 <div class="sheet">
@@ -137,12 +133,11 @@ body{background:#000}
 <div class="box"><b>2 - شكون المسؤول ؟</b><p style="font-size:14px;line-height:1.8;margin-top:6px">• الكليان و الشيفور هما اللي مسؤولين على الاتفاق بيناتهم - الثمن - الطريق - الخلاص<br>• التطبيق غير كيوصلهم ببعضياتهم - ما كيتدخلش فالاتفاق ديالهم<br>• التطبيق ما كيتحملش المسؤولية ديال أي حادث - تأخير - مشكل بين الكليان و الشيفور</p></div>
 <div class="box"><b>3 - الخلاص</b><p style="font-size:14px;line-height:1.8;margin-top:6px">• الخلاص و المسؤولية بين الكليان و الشيفور<br>• التطبيق ما كيشدش الفلوس و ما كيتحملش مسؤولية الخلاص<br>• دابا ما كاين حتى خلاص عبر التطبيق - البلاصة خاوية</p></div>
 <div class="box" style="border:2px solid #00E676;background:#E8FFF1"><b>4 - التصاور و الوثائق - للتحقق فقط و كيتمسحو أوتوماتيك 🔒</b><p style="font-size:14px;line-height:1.9;margin-top:6px">• الشيفور كيدخل تصاور الوثائق - لاكارط - بيرمي - كارت كريز - تصويرة السيارة - <b>غير باش نتأكدو منو</b><br>• <b>كيتمسحو أوتوماتيك ملي كيتسجل الشيفور - ما كيبقاوش مخزنين عندنا</b><br>• <b>ما كنحتافظوش بيهم - ما كنخزنوهمش - ما كنبيعوهمش - ما كنعطيوهمش لشي واحد</b><br>• <b>الكليان كيشوف غير:</b> تصويرة وجه الشيفور - السمية - و شنو الموديل اللي غادي يمشي به</p></div>
-<div class="box"><b>5 - الموافقة الإجبارية</b><p style="font-size:14px;line-height:1.7;margin-top:6px">• الشيفور ما كيتسجلش حتى يعلم على "قريت و وافقت على الشروط"<br>• الكليان ملي كيقلب على شيفور - كيكون وافق على الشروط<br>• هاد الموافقة كتبقى مسجلة - باش تحمي التطبيق</p></div>
+<div class="box"><b>5 - الموافقة الإجبارية</b><p style="font-size:14px;line-height:1.7;margin-top:6px">• الشيفور ما كيتسجلش حتى يعلم على "قريت و وافقت على الشروط"<br>• الكليان ملي كيقلب على شيفور - كيكون وافق على الشروط</p></div>
 <div class="box"><b>6 - الشكايات - بريفي 🔒</b><p style="font-size:14px;line-height:1.8;margin-top:6px">• كل واحد كيشوف غير شكاياتو و الرد ديال مول التطبيق<br>• تا واحد ما كيشوف شكاية ديال الآخر<br>• الرد كيبقا بريفي بين مول الشكاية و مول التطبيق</p></div>
 <button class="btn" onclick="showPage('p-home')">✅ فهمت - رجع للدار</button>
 </div>
 </div>
-<!-- COMPLAINT SEND -->
 <div id="p-complaint" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>شكاية 📩</b></div></div>
 <div class="sheet">
@@ -155,7 +150,6 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- CLIENT -->
 <div id="p-client" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>قلب على شيفور</b></div></div>
 <div class="sheet">
@@ -194,7 +188,6 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- MAP PICK -->
 <div id="p-map-pick" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-client')">⬅</button><div><b>ختار من الخريطة 🗺️</b></div></div>
 <div id="realMap"></div>
@@ -207,7 +200,6 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-client')">⬅ رجع بلا ما تختار</button>
 </div>
 </div>
-<!-- DRIVERS LIST -->
 <div id="p-drivers" class="page">
 <div class="topbar"><button class="back" onclick="stopSearch();showPage('p-client')">⬅</button><div><b>كنقلبو ليك على شيفور...</b></div></div>
 <div class="sheet">
@@ -216,7 +208,6 @@ body{background:#000}
 <div id="driversList" style="display:flex;flex-direction:column;gap:10px"></div>
 </div>
 </div>
-<!-- NEGO -->
 <div id="p-nego" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-drivers')">⬅</button><div><b>عزل الشيفور 🤝</b></div></div>
 <div class="sheet">
@@ -228,13 +219,11 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-drivers')">⬅ رجع</button>
 </div>
 </div>
-<!-- MAP RIDE -->
 <div id="p-map" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>الشيفور جاي 🚗💨</b></div></div>
 <div id="mapRide">🚗</div>
 <div class="sheet"><b style="text-align:center">🟢 الشيفور الحقيقي غادي فالطريق...<br>الثمن: <span id="finalPriceShow">50</span> درهم</b><button class="btn" onclick="showPage('p-pay')">✅ وصلت - خلص دابا 💰</button></div>
 </div>
-<!-- PAY -->
 <div id="p-pay" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>الخلاص 💰</b></div></div>
 <div class="sheet">
@@ -244,7 +233,6 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- DONE -->
 <div id="p-done" class="page">
 <div class="topbar"><div><b>ساليت ✅</b></div></div>
 <div class="sheet" style="text-align:center;justify-content:center">
@@ -254,7 +242,6 @@ body{background:#000}
 <button class="btn" onclick="showPage('p-home')">🏠 رجع للدار</button>
 </div>
 </div>
-<!-- DRIVER LOGIN -->
 <div id="p-driver-login" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b id="driverTypeIcon" style="font-size:30px">🚗</b></div></div>
 <div class="sheet">
@@ -291,7 +278,6 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- PAY SUCCESS -->
 <div id="p-pay-success" class="page">
 <div class="topbar"><div><b>تسجلتي ✅</b></div></div>
 <div class="sheet" style="text-align:center;justify-content:center">
@@ -301,7 +287,6 @@ body{background:#000}
 <button class="btn" onclick="afterPaySuccess()">🚗 شوف الكليان اللي خاصهم كورسة 📩</button>
 </div>
 </div>
-<!-- WALLET -->
 <div id="p-wallet" class="page">
 <div class="topbar"><button class="back" onclick="showPage('p-home')">⬅</button><div><b>الحساب ديالي 💰</b></div></div>
 <div class="sheet">
@@ -313,7 +298,6 @@ body{background:#000}
 <button class="btn btn-dark" onclick="showPage('p-home')">⬅ رجع للدار</button>
 </div>
 </div>
-<!-- DRIVER HOME -->
 <div id="p-driver-home" class="page">
 <div class="topbar"><button class="back" onclick="goOffline();showPage('p-wallet')">⬅</button><div><b>الخدمة - الطلبات 📩</b></div></div>
 <div class="sheet">
@@ -344,6 +328,13 @@ function checkSecretCode(){let v=document.getElementById('secretCodeInput').valu
 function getAllDrivers(){try{return JSON.parse(localStorage.getItem('injarive_all_drivers')||'[]');}catch(e){return[];}}
 function saveAllDriver(d){let l=getAllDrivers();l=l.filter(x=>x.phone!==d.phone);l.push(d);localStorage.setItem('injarive_all_drivers',JSON.stringify(l));fbPush('drivers',d);}
 function getMyPhone(){return localStorage.getItem('injarive_my_phone')||'';}
+async function refreshMyComplaints(){
+  let msg=document.getElementById('myCompMsg');if(msg)msg.textContent='⏳ كنجيب الرد الجديد...';
+  let c=await fbGet('complaints');
+  if(c!==null){localStorage.setItem('injarive_complaints',JSON.stringify(c));}
+  renderMyComplaints();
+  if(msg)msg.textContent='✅ جبت ليك آخر الردود - شوف دابا';
+}
 function renderMyComplaints(){
   let myPhone=getMyPhone();
   let all=getComplaints();
@@ -355,7 +346,7 @@ function renderMyComplaints(){
   mine.slice().reverse().forEach(c=>{
     h+='<div class="complaint-card"><b>📩 '+c.type+'</b> - '+c.date+'<br>📝 '+c.text+'<br>';
     if(c.reply){h+='<div class="reply-saved">✅ رد مول التطبيق - بريفي :<br>'+c.reply+'</div>';}
-    else{h+='<p style="font-size:13px;color:#999;margin-top:8px">⏳ باقي ما جاوبكش مول التطبيق - تسنى شوية</p>';}
+    else{h+='<p style="font-size:13px;color:#999;margin-top:8px">⏳ باقي ما جاوبكش مول التطبيق - تسنى شوية - و برك على 🔄 جيب الرد الجديد</p>';}
     h+='</div>';
   });
   box.innerHTML=h;
@@ -365,7 +356,7 @@ function renderAdminAll(){
   let comps=getComplaints();
   let boxC=document.getElementById('adminAllComplaints');
   if(comps.length==0){boxC.innerHTML='<p style="color:#666">حتى شي شكاية ما جاتك دابا...</p>';}
-  else{let h='';comps.slice().reverse().forEach((c,idx)=>{let realIdx=comps.length-1-idx;h+='<div class="complaint-card" style="margin-bottom:8px"><b>📩 '+c.type+'</b> - 🕐 '+c.date+'<br>👤 '+c.name+' - 📞 <a href="tel:'+c.phone+'">'+c.phone+'</a><br>📝 '+c.text+'<br>';if(c.reply){h+='<div class="reply-saved">✅ الرد ديالك - بريفي :<br>'+c.reply+'</div>';}h+='<div class="reply-box"><b>✍️ جاوب على هاد الشكاية - حدا حدا - بريفي :</b><textarea id="replyInput-'+realIdx+'" placeholder="كتب الرد ديالك هنا... مثلا: واخا غادي نشوف المشكل و نعيط ليك"></textarea><button onclick="replyAdminComplaint('+realIdx+')" style="background:#00E676;color:#fff;border:none;padding:12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">📩 جاوب على هاد الشكاية - بريفي</button><a href="tel:'+c.phone+'" style="background:#111;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:900;display:block;text-align:center;margin-top:8px">📞 عيط ليه دابا</a></div>';h+='<button onclick="deleteAdminComplaint('+realIdx+')" style="background:#FF3B30;color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">🗑️ مسح هاد الشكاية</button></div>';});boxC.innerHTML=h;}
+  else{let h='';comps.slice().reverse().forEach((c,idx)=>{let realIdx=comps.length-1-idx;h+='<div class="complaint-card" style="margin-bottom:8px"><b>📩 '+c.type+'</b> - 🕐 '+c.date+'<br>👤 '+c.name+' - 📞 <a href="tel:'+c.phone+'">'+c.phone+'</a><br>📝 '+c.text+'<br>';if(c.reply){h+='<div class="reply-saved">✅ الرد ديالك - بريفي :<br>'+c.reply+'</div>';}h+='<div class="reply-box"><b>✍️ جاوب على هاد الشكاية - حدا حدا - بريفي :</b><textarea id="replyInput-'+realIdx+'" placeholder="كتب الرد ديالك هنا..."></textarea><button onclick="replyAdminComplaint('+realIdx+')" style="background:#00E676;color:#fff;border:none;padding:12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">📩 جاوب على هاد الشكاية - بريفي</button><a href="tel:'+c.phone+'" style="background:#111;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:900;display:block;text-align:center;margin-top:8px">📞 عيط ليه دابا</a></div>';h+='<button onclick="deleteAdminComplaint('+realIdx+')" style="background:#FF3B30;color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">🗑️ مسح هاد الشكاية</button></div>';});boxC.innerHTML=h;}
   let drivers=getAllDrivers();
   document.getElementById('adminDriversCount').textContent=drivers.length;
   let boxD=document.getElementById('adminAllDrivers');
@@ -377,7 +368,7 @@ function renderAdminAll(){
   if(reqs.length==0){boxCl.innerHTML='<p style="color:#666">حتى شي كليان ما قلب دابا...</p>';}
   else{let h='';reqs.slice().reverse().forEach(r=>{let when=r.time?new Date(r.time).toLocaleString('fr-FR'):(r.when||'دابا');h+='<div class="box" style="background:#fff"><b>📍 من: '+r.from+'</b><br>🎯 لين: '+r.to+'<br>💰 '+r.price+' درهم - 👥 '+r.persons+' - '+getVehicleIcon(r.vehicle)+' '+r.vehicle+'<br>🕐 فوقاش قلب : <b>'+when+'</b> - بغا يمشي : '+(r.when||'دابا')+'<br><button onclick="deleteAdminClient(\''+r.id+'\')" style="background:#FF3B30;color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;margin-top:6px;font-weight:900">🗑️ مسح هاد الكليان</button></div>';});boxCl.innerHTML=h;}
 }
-function replyAdminComplaint(i){let l=getComplaints();let input=document.getElementById('replyInput-'+i);let txt=input?input.value.trim():'';if(!txt)return alert('❌ كتب الرد بعدا');l[i].reply=txt;l[i].replyDate=new Date().toLocaleString('fr-FR');setComplaints(l);if(l[i]._fbKey){let copy={...l[i]};delete copy._fbKey;fbUpdate('complaints',l[i]._fbKey,copy);}renderAdminAll();alert('✅ صيفطنا الرد - و بقا محفوظ حدا هاد الشكاية - بريفي');}
+function replyAdminComplaint(i){let l=getComplaints();let input=document.getElementById('replyInput-'+i);let txt=input?input.value.trim():'';if(!txt)return alert('❌ كتب الرد بعدا');l[i].reply=txt;l[i].replyDate=new Date().toLocaleString('fr-FR');setComplaints(l);if(l[i]._fbKey){let copy={...l[i]};delete copy._fbKey;fbUpdate('complaints',l[i]._fbKey,copy);}renderAdminAll();alert('✅ صيفطنا الرد - و بقا محفوظ حدا هاد الشكاية - بريفي - دابا الكليان ملي يدخل لـ شكاياتي و يبرك جيب الرد الجديد غادي يبان ليه');}
 function deleteAdminDriver(phone){if(!confirm('واش بغيتي تمسح هاد الشيفور ؟'))return;let l=getAllDrivers();let f=l.find(x=>x.phone===phone);if(f&&f._fbKey)fbDelete('drivers',f._fbKey);l=l.filter(x=>x.phone!==phone);localStorage.setItem('injarive_all_drivers',JSON.stringify(l));renderAdminAll();}
 function deleteAdminClient(id){if(!confirm('واش بغيتي تمسح هاد الكليان ؟'))return;let l=getRequests();let f=l.find(x=>x.id===id);if(f&&f._fbKey)fbDelete('requests',f._fbKey);l=l.filter(x=>x.id!==id);setRequests(l);renderAdminAll();}
 function deleteAdminComplaint(i){if(!confirm('واش بغيتي تمسح هاد الشكاية ؟'))return;let l=getComplaints();let f=l[i];if(f&&f._fbKey)fbDelete('complaints',f._fbKey);l.splice(i,1);setComplaints(l);renderAdminAll();}
@@ -396,8 +387,8 @@ function getComplaints(){try{return JSON.parse(localStorage.getItem('injarive_co
 function setComplaints(l){localStorage.setItem('injarive_complaints',JSON.stringify(l));}
 function clearComplaints(){if(!confirm('واش بغيتي تمسح كاع الشكايات ؟'))return;fbClear('complaints');setComplaints([]);renderAdminAll();}
 function updateDriverForm(){let isMoto=(driverType=='دراجة نارية');let isTri=(driverType=='دراجة ثلاث عجلات');let icon=isMoto?'🏍️':isTri?'🛺':'🚗';let nameAr=isMoto?'دراجة نارية':isTri?'دراجة ثلاث عجلات':'السيارة';let nameFr=isMoto?'moto':isTri?'triporteur':'voiture';let ex=isMoto?'مثلا: Honda - Yamaha':isTri?'مثلا: Triporteur':'مثلا: Dacia Logan - Clio 4';let l3=document.getElementById('labelType3');if(l3)l3.textContent='3 - نوع '+nameAr+' '+icon+' / Type de '+nameFr;let i3=document.getElementById('iconType3');if(i3)i3.textContent=icon;let dCar=document.getElementById('dCar');if(dCar)dCar.placeholder=ex;let l7=document.getElementById('labelType7');if(l7)l7.textContent='7 - صور '+nameAr+' من القدام '+icon;let i7=document.getElementById('iconType7');if(i7)i7.textContent=icon;let l7b=document.getElementById('labelType7b');if(l7b)l7b.textContent=nameAr+' من القدام';let top=document.getElementById('driverTypeIcon');if(top)top.textContent=icon;}
-function showPage(id,type){if(type){driverType=type;updateDriverForm();}document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none';});var p=document.getElementById(id);if(p){p.classList.add('active');p.style.display='flex';}window.scrollTo(0,0);document.getElementById('ridesCount').textContent=rides;document.getElementById('earned').textContent=earned;let r2=document.getElementById('ridesCount2');if(r2)r2.textContent=rides;if(id=='p-driver-home')startDriverPolling();if(id=='p-map-pick')setTimeout(initRealMap,200);if(id=='p-my-complaints')renderMyComplaints();}
-function sendComplaint(){let n=document.getElementById('compName').value.trim();let ph=document.getElementById('compPhone').value.trim();let ty=document.getElementById('compType').value;let t=document.getElementById('compText').value.trim();if(!t)return alert('كتب الشكاية بعدا');if(!n)n='بلا سمية';if(!ph)return alert('❌ كتب النمرة بعدا - باش تشوف الرد ديالك من بعد');localStorage.setItem('injarive_my_phone',ph);let list=getComplaints();let obj={name:n,phone:ph,type:ty,text:t,date:new Date().toLocaleString('fr-FR'),time:Date.now()};list.push(obj);setComplaints(list);fbPush('complaints',obj);document.getElementById('compName').value='';document.getElementById('compPhone').value='';document.getElementById('compText').value='';alert('✅ صيفطنا الشكاية ديالك! غير انت و مول التطبيق اللي غادي يشوفوها - بريفي');showPage('p-my-complaints');renderMyComplaints();}
+function showPage(id,type){if(type){driverType=type;updateDriverForm();}document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none';});var p=document.getElementById(id);if(p){p.classList.add('active');p.style.display='flex';}window.scrollTo(0,0);document.getElementById('ridesCount').textContent=rides;document.getElementById('earned').textContent=earned;let r2=document.getElementById('ridesCount2');if(r2)r2.textContent=rides;if(id=='p-driver-home')startDriverPolling();if(id=='p-map-pick')setTimeout(initRealMap,200);if(id=='p-my-complaints'){fbGet('complaints').then(c=>{if(c!==null)localStorage.setItem('injarive_complaints',JSON.stringify(c));renderMyComplaints();});}}
+function sendComplaint(){let n=document.getElementById('compName').value.trim();let ph=document.getElementById('compPhone').value.trim();let ty=document.getElementById('compType').value;let t=document.getElementById('compText').value.trim();if(!t)return alert('كتب الشكاية بعدا');if(!n)n='بلا سمية';if(!ph)return alert('❌ كتب النمرة بعدا - باش تشوف الرد ديالك من بعد');localStorage.setItem('injarive_my_phone',ph);let list=getComplaints();let obj={name:n,phone:ph,type:ty,text:t,date:new Date().toLocaleString('fr-FR'),time:Date.now()};list.push(obj);setComplaints(list);fbPush('complaints',obj);document.getElementById('compName').value='';document.getElementById('compPhone').value='';document.getElementById('compText').value='';alert('✅ صيفطنا الشكاية ديالك! غير انت و مول التطبيق اللي غادي يشوفوها - بريفي');showPage('p-my-complaints');}
 function setV(v){vehicle=v;['cc1','cc2','ccTri'].forEach(id=>{let e=document.getElementById(id);if(e)e.classList.remove('active');});if(v=='السيارة')document.getElementById('cc1').classList.add('active');if(v=='دراجة نارية')document.getElementById('cc2').classList.add('active');if(v=='دراجة ثلاث عجلات')document.getElementById('ccTri').classList.add('active');}
 function setPersons(n){persons=n;['pc1','pc2','pc3'].forEach(id=>document.getElementById(id).classList.remove('active'));document.getElementById('pc'+n).classList.add('active');}
 function previewPhoto(input,imgId,boxId,btnId){let file=input.files[0];if(!file)return;let reader=new FileReader();reader.onload=function(e){document.getElementById(imgId).src=e.target.result;document.getElementById(boxId).classList.add('done');document.getElementById(btnId).textContent='✅ صافي - تبدل التصويرة';document.getElementById(btnId).classList.add('green');if(imgId=='imgSelf')driverPhotos.self=e.target.result;if(imgId=='imgCarFrontPlate')driverPhotos.carFrontPlate=e.target.result;if(imgId=='imgIdFront')driverPhotos.idFront=e.target.result;if(imgId=='imgIdBack')driverPhotos.idBack=e.target.result;if(imgId=='imgCarteGrise')driverPhotos.carteGrise=e.target.result;if(imgId=='imgPermisFront')driverPhotos.permisFront=e.target.result;if(imgId=='imgPermisBack')driverPhotos.permisBack=e.target.result;};reader.readAsDataURL(file);}
