@@ -76,6 +76,9 @@ body{background:#000}
 .reply-box{background:#E8FFF1;border:2px solid #00E676;border-radius:12px;padding:10px;margin-top:10px}
 .reply-box textarea{width:100%;padding:10px;border:2px solid #ddd;border-radius:10px;font-size:14px;min-height:60px;resize:none;font-family:Arial}
 .reply-saved{background:#00E676;color:#fff;border-radius:10px;padding:10px;margin-top:10px;font-weight:900;line-height:1.6}
+.follow-box{background:#FFF8D6;border:2px solid #FFD600;border-radius:12px;padding:10px;margin-top:10px}
+.follow-box textarea{width:100%;padding:10px;border:2px solid #ddd;border-radius:10px;font-size:14px;min-height:60px;resize:none;font-family:Arial}
+.follow-msg{background:#FFF8D6;border:2px solid #FFD600;border-radius:10px;padding:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -344,19 +347,49 @@ function renderMyComplaints(){
   if(mine.length==0){box.innerHTML='<div class="box" style="text-align:center;color:#666">حتى شي شكاية ما صيفطتي دابا...<br>ملي تصيفط شي شكاية - غادي تبان ليك هنا بوحدك - بريفي 🔒</div>';return;}
   let h='';
   mine.slice().reverse().forEach(c=>{
+    let realIdx=all.indexOf(c);
     h+='<div class="complaint-card"><b>📩 '+c.type+'</b> - '+c.date+'<br>📝 '+c.text+'<br>';
     if(c.reply){h+='<div class="reply-saved">✅ رد مول التطبيق - بريفي :<br>'+c.reply+'</div>';}
     else{h+='<p style="font-size:13px;color:#999;margin-top:8px">⏳ باقي ما جاوبكش مول التطبيق - تسنى شوية - و برك على 🔄 جيب الرد الجديد</p>';}
+    if(c.followUps && c.followUps.length>0){
+      c.followUps.forEach(f=>{
+        h+='<div class="follow-msg"><b>💬 انت زدتي :</b><br>'+f.text+'<br><small style="color:#666">'+f.date+'</small>';
+        if(f.reply){h+='<div class="reply-saved">✅ رد مول التطبيق :<br>'+f.reply+'</div>';}
+        else{h+='<p style="font-size:12px;color:#999;margin-top:6px">⏳ باقي ما جاوبكش على هاد المساج</p>';}
+        h+='</div>';
+      });
+    }
+    h+='<div class="follow-box"><b>✍️ بغيتي تزيد مساج آخر لنفس الشكاية ؟</b><textarea id="followInput-'+realIdx+'" placeholder="كتب المساج الجديد هنا... و صيفطو لمول التطبيق"></textarea><button onclick="sendFollowUp('+realIdx+')" style="background:#FFD600;color:#111;border:none;padding:12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">💬 صيفط مساج آخر - لنفس الشكاية</button></div>';
     h+='</div>';
   });
   box.innerHTML=h;
+}
+function sendFollowUp(i){
+  let l=getComplaints();
+  let input=document.getElementById('followInput-'+i);
+  let txt=input ? input.value.trim() : '';
+  if(!txt) return alert('❌ كتب المساج بعدا');
+  if(!l[i].followUps) l[i].followUps=[];
+  l[i].followUps.push({text:txt, date:new Date().toLocaleString('fr-FR'), time:Date.now()});
+  setComplaints(l);
+  if(l[i]._fbKey){let copy={...l[i]};delete copy._fbKey;fbUpdate('complaints',l[i]._fbKey,copy);}
+  alert('✅ صيفطنا المساج الجديد لمول التطبيق - غادي يشوفو حدا نفس الشكاية');
+  renderMyComplaints();
 }
 function renderAdminAll(){
   updateFirebaseStatus();
   let comps=getComplaints();
   let boxC=document.getElementById('adminAllComplaints');
   if(comps.length==0){boxC.innerHTML='<p style="color:#666">حتى شي شكاية ما جاتك دابا...</p>';}
-  else{let h='';comps.slice().reverse().forEach((c,idx)=>{let realIdx=comps.length-1-idx;h+='<div class="complaint-card" style="margin-bottom:8px"><b>📩 '+c.type+'</b> - 🕐 '+c.date+'<br>👤 '+c.name+' - 📞 <a href="tel:'+c.phone+'">'+c.phone+'</a><br>📝 '+c.text+'<br>';if(c.reply){h+='<div class="reply-saved">✅ الرد ديالك - بريفي :<br>'+c.reply+'</div>';}h+='<div class="reply-box"><b>✍️ جاوب على هاد الشكاية - حدا حدا - بريفي :</b><textarea id="replyInput-'+realIdx+'" placeholder="كتب الرد ديالك هنا..."></textarea><button onclick="replyAdminComplaint('+realIdx+')" style="background:#00E676;color:#fff;border:none;padding:12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">📩 جاوب على هاد الشكاية - بريفي</button><a href="tel:'+c.phone+'" style="background:#111;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:900;display:block;text-align:center;margin-top:8px">📞 عيط ليه دابا</a></div>';h+='<button onclick="deleteAdminComplaint('+realIdx+')" style="background:#FF3B30;color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">🗑️ مسح هاد الشكاية</button></div>';});boxC.innerHTML=h;}
+  else{let h='';comps.slice().reverse().forEach((c,idx)=>{let realIdx=comps.length-1-idx;h+='<div class="complaint-card" style="margin-bottom:8px"><b>📩 '+c.type+'</b> - 🕐 '+c.date+'<br>👤 '+c.name+' - 📞 <a href="tel:'+c.phone+'">'+c.phone+'</a><br>📝 '+c.text+'<br>';if(c.reply){h+='<div class="reply-saved">✅ الرد ديالك - بريفي :<br>'+c.reply+'</div>';}
+  if(c.followUps && c.followUps.length>0){
+    c.followUps.forEach((f,fi)=>{
+      h+='<div class="follow-msg"><b>💬 مساج جديد من مول الشكاية :</b><br>'+f.text+'<br><small>'+f.date+'</small>';
+      if(f.reply){h+='<div class="reply-saved">✅ رديتي عليه :<br>'+f.reply+'</div>';}
+      h+='<textarea id="followReply-'+realIdx+'-'+fi+'" placeholder="جاوب على هاد المساج الجديد..." style="width:100%;padding:10px;border-radius:10px;margin-top:8px;min-height:50px;resize:none;font-family:Arial"></textarea><button onclick="replyFollowUp('+realIdx+','+fi+')" style="background:#FFD600;color:#111;border:none;padding:10px;border-radius:10px;cursor:pointer;margin-top:6px;font-weight:900;width:100%">📩 جاوب على هاد المساج</button></div>';
+    });
+  }
+  h+='<div class="reply-box"><b>✍️ جاوب على هاد الشكاية - حدا حدا - بريفي :</b><textarea id="replyInput-'+realIdx+'" placeholder="كتب الرد ديالك هنا..."></textarea><button onclick="replyAdminComplaint('+realIdx+')" style="background:#00E676;color:#fff;border:none;padding:12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">📩 جاوب على هاد الشكاية - بريفي</button><a href="tel:'+c.phone+'" style="background:#111;color:#fff;padding:10px;border-radius:10px;text-decoration:none;font-weight:900;display:block;text-align:center;margin-top:8px">📞 عيط ليه دابا</a></div>';h+='<button onclick="deleteAdminComplaint('+realIdx+')" style="background:#FF3B30;color:#fff;border:none;padding:10px 12px;border-radius:10px;cursor:pointer;margin-top:8px;font-weight:900;width:100%">🗑️ مسح هاد الشكاية</button></div>';});boxC.innerHTML=h;}
   let drivers=getAllDrivers();
   document.getElementById('adminDriversCount').textContent=drivers.length;
   let boxD=document.getElementById('adminAllDrivers');
@@ -369,6 +402,7 @@ function renderAdminAll(){
   else{let h='';reqs.slice().reverse().forEach(r=>{let when=r.time?new Date(r.time).toLocaleString('fr-FR'):(r.when||'دابا');h+='<div class="box" style="background:#fff"><b>📍 من: '+r.from+'</b><br>🎯 لين: '+r.to+'<br>💰 '+r.price+' درهم - 👥 '+r.persons+' - '+getVehicleIcon(r.vehicle)+' '+r.vehicle+'<br>🕐 فوقاش قلب : <b>'+when+'</b> - بغا يمشي : '+(r.when||'دابا')+'<br><button onclick="deleteAdminClient(\''+r.id+'\')" style="background:#FF3B30;color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;margin-top:6px;font-weight:900">🗑️ مسح هاد الكليان</button></div>';});boxCl.innerHTML=h;}
 }
 function replyAdminComplaint(i){let l=getComplaints();let input=document.getElementById('replyInput-'+i);let txt=input?input.value.trim():'';if(!txt)return alert('❌ كتب الرد بعدا');l[i].reply=txt;l[i].replyDate=new Date().toLocaleString('fr-FR');setComplaints(l);if(l[i]._fbKey){let copy={...l[i]};delete copy._fbKey;fbUpdate('complaints',l[i]._fbKey,copy);}renderAdminAll();alert('✅ صيفطنا الرد - و بقا محفوظ حدا هاد الشكاية - بريفي - دابا الكليان ملي يدخل لـ شكاياتي و يبرك جيب الرد الجديد غادي يبان ليه');}
+function replyFollowUp(i,fi){let l=getComplaints();let input=document.getElementById('followReply-'+i+'-'+fi);let txt=input?input.value.trim():'';if(!txt)return alert('❌ كتب الرد بعدا');if(!l[i].followUps) l[i].followUps=[];l[i].followUps[fi].reply=txt;l[i].followUps[fi].replyDate=new Date().toLocaleString('fr-FR');setComplaints(l);if(l[i]._fbKey){let copy={...l[i]};delete copy._fbKey;fbUpdate('complaints',l[i]._fbKey,copy);}renderAdminAll();alert('✅ صيفطنا الرد على المساج الجديد');}
 function deleteAdminDriver(phone){if(!confirm('واش بغيتي تمسح هاد الشيفور ؟'))return;let l=getAllDrivers();let f=l.find(x=>x.phone===phone);if(f&&f._fbKey)fbDelete('drivers',f._fbKey);l=l.filter(x=>x.phone!==phone);localStorage.setItem('injarive_all_drivers',JSON.stringify(l));renderAdminAll();}
 function deleteAdminClient(id){if(!confirm('واش بغيتي تمسح هاد الكليان ؟'))return;let l=getRequests();let f=l.find(x=>x.id===id);if(f&&f._fbKey)fbDelete('requests',f._fbKey);l=l.filter(x=>x.id!==id);setRequests(l);renderAdminAll();}
 function deleteAdminComplaint(i){if(!confirm('واش بغيتي تمسح هاد الشكاية ؟'))return;let l=getComplaints();let f=l[i];if(f&&f._fbKey)fbDelete('complaints',f._fbKey);l.splice(i,1);setComplaints(l);renderAdminAll();}
